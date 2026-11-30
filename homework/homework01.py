@@ -86,7 +86,7 @@ for word in s2.split():
     word_count[word] = word_count.get(word,0) + 1
 #print(word_count)
 
-# 딕셔너리 {단어:개수} 변수에 저장 후  max 뽑기
+# 딕셔너리 {단어:개수} 단어에 저장 후  max 뽑기
 
 max_word = ""
 max_count = 0
@@ -159,14 +159,15 @@ while True:
         break
     # 행  열 
     row, col = map(int, choice.split())
-
+    # 좌석 범위 if not ((1<=row<=3) and (1<=col<=5)):
     if row < 1 or row > 3 or col < 1 or col > 5:
         print("없는 좌석입니다")
         continue
-
+    # 예약시  "O", "X" 표시
     if seats[row - 1][col - 1] == "X":
         print("이미 예약된 좌석입니다")
         continue
+    # 진짜 예약 가능한 상태
     seats[row - 1][col - 1] = "X"
     print("예약 완료")
 

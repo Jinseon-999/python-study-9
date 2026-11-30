@@ -1,34 +1,38 @@
-mon = ['김철수', '이영희', '박민수', '최지우', '정하늘']
-tue = ['이영희', '최지우', '한별', '김철수', '오세훈']
+seats = [
+    ["O", "O", "O", "O", "O"],
+    ["O", "O", "O", "O", "O"],
+    ["O", "O", "O", "O", "O"]
+    ]
 
-both = []       # 이틀 모두 출석
-mon_only = []   # 월요일만 출석
-tue_only = []   # 화요일만 출석
+while True:
+    choice = input("예약할 좌석 입력 (행 열), 종료는 q: ")
 
-for name in mon:
-    if name in tue:
-        both.append(name)
+# 예약 입력 / q 입력시 종료
+    if choice == "q":
+        break
+    # 행  열 
+    row, col = map(int, choice.split())
+    # 좌석 범위 if not ((1<=row<=3) and (1<=col<=5)):
+    if row < 1 or row > 3 or col < 1 or col > 5:
+        print("없는 좌석입니다")
+        continue
+    # 예약시  "O", "X" 표시
+    if seats[row - 1][col - 1] == "X":
+        print("이미 예약된 좌석입니다")
+        continue
+    # 진짜 예약 가능한 상태
+    seats[row - 1][col - 1] = "X"
+    print("예약 완료")
 
-for name in mon:
-    if name not in tue:
-        mon_only.append(name)
+print(f'{'':6}{"1열":3>}{"2열":3>}{"3열":3>}{"4열":3>}{"5열":3>}')
+# 좌석표 출력
+for i in range(3):
+    print(f'{i + 1}{"행:"}*{seats[i]:4>})
 
-for name in tue:
-    if name not in mon:
-        tue_only.append(name)
+# 남은 좌석 계산
+total = 0
 
-print("이틀 모두:", both)
-print("월요일만:", mon_only)
-print("화요일만:", tue_only)
+for row in seats:
+    total += row.count("O")
 
-all_students = []   # 한번이라도 출석
-
-for name in mon:
-    if name not in all_students:
-        all_students.append(name)
-
-for name in tue:
-    if name not in all_students:
-        all_students.append(name)
-
-print("출석한 학생 수:", len(all_students))
+print("남은 좌석:", total)
