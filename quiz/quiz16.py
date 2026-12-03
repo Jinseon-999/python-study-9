@@ -4,6 +4,34 @@
 # p1 = Point2D(30, 20), p2 = Point2D(60, 50) → 42.42...
 # (피타고라스 정리 : sqrt(a² + b²), math.sqrt 사용)
 
+'''
+import math
+
+class Point2D:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def distance(self, other):
+        # self. x, y 좌표    other 다른점의 x, y 좌표
+        a = self.x - other.x
+        b = self.y - other.y
+
+        c = math.sqrt(a*a + b*b)     # 루트(a제곱 + b제곱)
+        return c  #두 좌표의 거리
+
+
+p1 = Point2D(30, 20)
+p2 = Point2D(60, 50)
+# → 42.42...
+print(p1.distance(p2))
+print(p2.distance(p1))
+
+print(Point2D(2,2).distance(Point2D(5,6)))
+
+'''
+
+# 내 답안
 import math
 
 class Point2D:
@@ -26,7 +54,41 @@ print(p1.distance(p2))
 # - 속성 : name, scores(딕셔너리 {'국어': 90, ...})
 # - 메서드 : total(), average(), grade()  (평균 90 이상 A, 80 이상 B, 70 이상 C, 나머지 F)
 # 학생 3명을 만들어 이름, 평균, 학점을 출력하세요.
+'''
+class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
 
+    def total(self):
+        #scores 딕셔너리   "국어":90  "수학": 40
+        return sum(self.scores.values())
+
+    def average(self):
+        # 총합 / 갯수
+        return self.total() / len(self.scores)
+
+    def grade(self):
+        avg = self.average()
+        if avg >= 90:
+            return "A"
+        elif avg >= 80:
+            return "B"
+        elif avg >= 70:
+            return "C"
+        else:
+            return "F"
+
+s1 = Student("s1", {"국어":80, "영어":70, "수학": 50 })
+s2 = Student("s2", {"국어":88, "영어":41, "수학": 95 })
+s3 = Student("s3", {"국어":90, "영어":85, "수학": 100 })
+
+print(s1.name, s1.average(), s1.grade())
+print(s2.name, s2.average(), s2.grade())
+print(s3.name, s3.average(), s3.grade())
+'''
+
+# 내 답안
 class Student:
     def __init__(self, name, scores):
         self.name = name
@@ -69,6 +131,29 @@ dobby.show()
 # Dog → '멍멍', Cat → '야옹'
 # 리스트에 여러 동물을 넣고 반복문으로 '이름: 울음소리' 를 출력하세요.
 
+'''
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return "멍멍"
+
+class Cat(Animal):
+    def speak(self):
+        return "야옹"
+
+a_list = [ Dog("개1"), Cat("야옹1"), Dog("멍2"), Cat("냥3"), Animal("동물5")  ]
+
+for a in a_list:
+    print(f'{a.name}: {a.speak()}')
+'''
+
+# 내 답안
 class Animal:
     def __init__(self, name):
         self.name = name
