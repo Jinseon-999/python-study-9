@@ -7,6 +7,26 @@
 # b1 = Book('파이썬 입문', '김파이', 18000)
 # b2 = Book('데이터 분석', '이판다', 25000)
 
+'''
+class Book:
+    def __init__(self, title, author, price):
+        self.title = title
+        self.author = author
+        self.price = price
+
+    def info(self):
+        print(f'{self.title} / {self.author} / {self.price:,}원')
+
+
+b1 = Book('파이썬 입문', '김파이', 18000)
+b2 = Book('데이터 분석', '이판다', 25000)
+
+b1.info()
+b2.info()
+
+'''
+
+# 내 답안
 class Book:
     def __init__(self, title, author, price):
         self.title = title
@@ -37,7 +57,30 @@ b2.info()
 # r = Rectangle(4, 6)
 # print(r.area(), r.perimeter(), r.is_square())
 # print(Rectangle(5, 5).is_square())
+'''
+class Rectangle:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
 
+    def area(self):
+        return self.w * self.h
+
+    def perimeter(self):
+        return self.w + self.w + self.h + self.h
+        # return (self.w + self.h) * 2
+
+    def is_square(self):
+        return self.w == self.h  #길이 같으면 정사각형 True   아니면 False
+
+r = Rectangle(4, 6)
+#r.area()
+print(r.area(), r.perimeter(), r.is_square())
+print(Rectangle(5, 5).is_square())
+
+'''
+
+# 내 답안
 class Rectangle:
     def __init__(self, w, h):
         self.w = w
@@ -71,6 +114,29 @@ print(Rectangle(5, 5).is_square())
 # b = Box('B상자', 8)
 # print(a.is_heavier(b), b.is_heavier(a), a.total_weight(b))
 
+'''
+class Box:
+    def __init__(self, name, weight):
+        self.name = name
+        self.weight = weight
+
+    def is_heavier(self, other):        #other 다른 Box객체가 매개변수로...
+        #self.weight 실행 주체인 내 자신 Box의 weight 무게
+        #other = b = Box('B상자', 8)
+        #other.name
+        #other.weight
+        return self.weight > other.weight
+
+    def total_weight(self, other):
+        return self.weight + other.weight
+
+
+a = Box('A상자', 12)
+b = Box('B상자', 8)
+print(a.is_heavier(b), b.is_heavier(a), a.total_weight(b))
+'''
+
+# 내 답안
 class Box:
     def __init__(self, name, weight):
         self.name = name
@@ -109,6 +175,50 @@ print(a.is_heavier(b), b.is_heavier(a), a.total_weight(b))
 # c2.add('펜', 3000)
 # print(c2.total(), c2.level())
 
+'''
+class Cart:
+    def __init__(self, owner):
+        self.owner = owner
+        self.items = {}
+
+    def add(self, name, price):
+        # 딕셔너리[key] = value
+        self.items[name] = price
+
+    def total(self):
+        #self.items   key value
+        total = 0
+        for v in self.items.values():
+            total = total + v
+        return total
+        
+    def level(self):
+
+        total = self.total()
+        
+        #합계 50000 이상 'VIP', 20000 이상 '일반', 나머지 '신규' 반환
+        if total >= 50000:
+            return "VIP"
+        elif total >= 20000:
+            return "일반"
+        else:
+            return "신규"
+
+    
+
+c = Cart('홍길동')
+c.add('키보드', 30000)
+c.add('마우스', 15000)
+c.add('패드', 8000)
+print(c.items)
+print(c.total(), c.level())
+
+c2 = Cart('마리아')
+c2.add('펜', 3000)
+print(c2.total(), c2.level())
+'''
+
+# 내 답안
 class Cart:
     def __init__(self, owner):
         self.owner = owner
@@ -159,6 +269,38 @@ print(c2.total(), c2.level())
 
 # vehicles = [Car('승용차'), Boat('요트'), Bike('자전거')]
 
+'''
+class Vehicle:
+
+    def __init__(self, name):
+        self.name = name
+
+    def move(self):
+        return '이동합니다'
+
+class Car(Vehicle):
+    def __init__(self, name):
+            super().__init__(name)
+
+    def move(self):
+        return '도로를 달립니다'
+
+class Boat(Vehicle):
+    def move(self):
+        return '물 위를 갑니다'
+
+
+class Bike(Vehicle):
+    pass
+
+
+vehicles = [Car('승용차'), Boat('요트'), Bike('자전거')]
+
+for v in vehicles:
+    print(f'{v.name}: {v.move()}')
+'''
+
+# 내 답안
 class Vehicle:
     def __init__(self, name):
         self.name = name
