@@ -331,6 +331,11 @@ c.show()
 b.show()
 b2.show()
 
+vehicles = [Car('승용차'), Boat('요트'), Bike('자전거')]
+
+for v in vehicles:
+    print(f'{v.name}: {v.move()}')
+
 # 자식 Bike 에선 move() 만들지않아도 상속 받기 때문에 부모 move() 가 출력됨
 
 # 출력 예)
